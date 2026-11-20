@@ -1,15 +1,23 @@
+package oneof;
+import static oneof.Tools.*;
+
+import java.util.Arrays;
 import java.util.Scanner;
+import java.util.ArrayList;
+
 
 public class Main{
-    public static Object[] hs = new Object[0]; //要素数が0、を意味するらしい
+//    public static Object[] hs = new Object[0]; //要素数が0、を意味するらしい　//←これ、要素数最初の個数から変えれないらしい
+    ArrayList<String> hs = new ArrayList<>();
 
     void main(String[] args){
-        int x = Tools.random(1, 6);
+        if(0 < args.length) System.out.println(Arrays.toString(args));
+        int x = random(1, 6);
         int y = 1;
         int dmg = x+y;
 
         log(x);
-        Tools.delay(900);
+        delay(900);
         log(dmg);
 
         //human
@@ -20,16 +28,9 @@ public class Main{
         Human hero = new Human(name);
          hero.nanore();
 
-        log(Tools.logCol("code", "#ffff80") + "黄色");
-        log(Tools.logCol("code", "#f0f8ff") + "AliceBlue");
-         Tools.logCol("reset");
-
-
-
-    }
-
-    public void log(Object text){
-        System.out.println(text);
+        log(logCol("code", "#ffff80") + "黄色");
+        log(logCol("code", "#f0f8ff") + "AliceBlue");
+        log(logCol("reset"));
     }
 
     //RPGシステム、行きます

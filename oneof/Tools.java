@@ -1,3 +1,5 @@
+package oneof;
+
 public class Tools{
     public Tools(){
         log("これが実行されることはないよぉ～～～～");
@@ -7,8 +9,9 @@ public class Tools{
         System.out.println(text);
     }
 
-    public static void delay(long ms) {try {
-        Thread.sleep(ms);
+    public static void delay(long ms) {
+        try {
+            Thread.sleep(ms);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
@@ -34,14 +37,14 @@ public class Tools{
         return new int[]{r, g, b};
     }
     public static String logCol(String mode, int r, int g, int b) {
-        if(mode == "rgb"){
+        if(mode.equals("rgb")){
             String res = String.format("\u001b[38;2;%d;%d;%dm", r, g, b);
             return res;
         }
         return "";
     }
     public static String logCol(String mode, String code) {
-        if(mode == "code"){
+        if(mode.equals("code")){
             int[] rgb = antirgb(code);
             String res = logCol("rgb", rgb[0], rgb[1], rgb[2]);
             return res; //ふぅぅ冗長大好きさ
@@ -49,7 +52,7 @@ public class Tools{
         return "";
     }
     public static String logCol(String mode) {
-        if(mode == "reset") log("\u001b[0m" + "(色をリセットしました)");
-        return "";
+        if(mode.equals("reset")) log( "(色をリセットしました)");
+        return "\u001b[0m";
     }
 }

@@ -1,3 +1,5 @@
+package oneof;
+
 public class Human{
     String name;
     int star;
