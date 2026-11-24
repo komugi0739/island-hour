@@ -1,35 +1,77 @@
 package oneof;
 
+import java.util.Arrays;
+import java.util.stream.Stream;
+import java.util.stream.Collectors;
+
 public class Tools{
     public Tools(){
         log("これが実行されることはないよぉ～～～～");
     }
-
+    
     public static void log(Object text){
         System.out.println(text);
     }
-
-    public static void delay(long ms) {
-        try {
-            Thread.sleep(ms);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
+    
+    public static void delay(long ms) {try {
+        Thread.sleep(ms);
+    } catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
     }
+    }
+    
+    //数Aエリア
+    public static long kaijou(int n){
+        if(n == 0) return 1L;
+        if(n == 1) return 1L;
+        return n * kaijou(n-1);
+    }
+    public static long fibo(int n){
+        if(n <= 0) return 0;
+        if(n == 1) return 0;
+        if(n == 2) return 1;
+        
+        long now;
+        long a = 0, b = 1;
+        for(int i=3; i<=n; i++) {
+            now = a + b;
+            a = b;
+            b = now;
+        }
+        
+        return b;
+    }
+    
     public static int random(int min, int max){
         if(max < min){
             int kari = min;
             min = max;
             max = kari;
         }
-
+        
         int ran = (int)(Math.random()*(max-min+1) +min);
         return ran;
+    }
+    public static boolean hit(int p){
+        // 30を渡したら、30%の確率でtrueが帰るやつ
+        if(p <= 0) return false;
+        if(100 <= p) return true; //ヨーダ式大好きさ
+        double hen = p/100.0;
+        return Math.random() < hen;
+    }
+    public static int roll(int num, int max){
+        //1d100 == roll(1, 100)のイメージ
+        int[] arr = new int[num];
+        for(int i=0; i<num; i++){
+            arr[i] = random(1, max);
+        }
+        int sum = Arrays.stream(arr).reduce(0, Integer::sum);
+        return sum;
     }
     
     public static int[] antirgb(String moto) {
         if(moto.startsWith("#")) moto = moto.substring(1);
-
+    
         int r = Integer.parseInt(moto.substring(0, 2), 16);
         int g = Integer.parseInt(moto.substring(2, 4), 16);
         int b = Integer.parseInt(moto.substring(4, 6), 16);
@@ -52,7 +94,7 @@ public class Tools{
         return "";
     }
     public static String logCol(String mode) {
-        if(mode.equals("reset")) log( "(色をリセットしました)");
-        return "\u001b[0m";
+        if(mode.equals("reset")) log("\u001b[0m" + "(色をリセットしました)");
+        return "";
     }
 }

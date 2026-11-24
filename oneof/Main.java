@@ -8,7 +8,7 @@ import java.util.ArrayList;
 
 public class Main{
 //    public static Object[] hs = new Object[0]; //要素数が0、を意味するらしい　//←これ、要素数最初の個数から変えれないらしい
-    ArrayList<String> hs = new ArrayList<>();
+    ArrayList<Human> hs = new ArrayList<>();
 
     void main(String[] args){
         if(0 < args.length) System.out.println(Arrays.toString(args));
@@ -31,6 +31,9 @@ public class Main{
         log(logCol("code", "#ffff80") + "黄色");
         log(logCol("code", "#f0f8ff") + "AliceBlue");
         log(logCol("reset"));
+        
+        encount(3);
+        System.out.println(hs);
     }
 
     //RPGシステム、行きます
@@ -39,7 +42,8 @@ public class Main{
         log(String.format("敵を%s人呼びますね。", num));
 
         for(int i=0; i<num; i++){
-
+            Human enemy = Data.Enemies.get("基本ちゃん").create();
+            hs.add(enemy);
         }
     }
 }

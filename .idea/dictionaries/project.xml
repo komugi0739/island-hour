@@ -1,8 +1,19 @@
 <component name="ProjectDictionaryState">
-    <dictionary name="project">
-          <words>
-              <w>antirgb</w>
-              <w>encount</w>
-          </words>
-    </dictionary>
+  <dictionary name="project">
+    <words>
+      <w>antirgb</w>
+      <w>crdm</w>
+      <w>crla</w>
+      <w>crrs</w>
+      <w>encount</w>
+      <w>enemie</w>
+      <w>jpnm</w>
+      <w>kaijou</w>
+      <w>matk</w>
+      <w>maxhp</w>
+      <w>maxmp</w>
+      <w>mdef</w>
+      <w>nanore</w>
+    </words>
+  </dictionary>
 </component>

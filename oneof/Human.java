@@ -1,30 +1,62 @@
 package oneof;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 public class Human{
     String name;
     int star;
     int hp;
-    int maxhp;
-    int atk;
-    int def;
-    int spd; //速度。下限は1
-
-    public Human(String name, int maxhp, int atk, int def, int spd){
-        //代入
+    int mp;
+    
+    EnumMap<Stats, Integer> stats = new EnumMap<>(Stats.class);
+    
+    Skill ks, ns, ps;
+    
+    public Human(
+        String name,
+        Map<Stats, Integer> stats,
+        Skill ks, Skill ns, Skill ps
+    ){
         this.name = name;
-        this.star = 0; //最大3
-        this.maxhp = maxhp;
-         this.hp = maxhp;
-        this.atk = atk;
-        this.def = def;
-        this.spd = spd;
+        this.star = 0;
+        
+        for(Stats stat : Stats.values()){
+            this.stats.put(stat, stat.getBas());
+        }
+        
+        if(stats != null) this.stats.putAll(stats);
+        
+        this.hp = get(Stats.maxhp);
+        this.mp = get(Stats.maxmp);
+        
+        this.ks = ks;
+        this.ns = ns;
+        this.ps = ps;
     }
+    
     public Human(String name){
-        // player専用！代替
-        this(name, 100, 20, 5, 50);
+        this(name, null, null, null, null);
     }
-
+    
+    public int get(Stats stat){
+        return stats.get(stat);
+    }
+    
+    public void set(Stats stat, int value){
+        if(stat == Stats.spd && value < 1) value = 1;
+        stats.put(stat, value);
+    }
+    
     public void nanore(){
-        Tools.log(String.format("俺の名前は%sだ！！ 体力は%s/%s、攻撃・防御は%s:%s！ 足の速さは%sだ！！", this.name, this.hp, this.maxhp, this.atk, this.def, this.spd));
+        Tools.log(String.format(
+            "俺の名前は%sだ！！ 体力は%s/%s、攻撃・防御は%s:%s！ 足の速さは%sだ！！",
+            name,
+            hp,
+            get(Stats.maxhp),
+            get(Stats.atk),
+            get(Stats.def),
+            get(Stats.spd)
+        ));
     }
 }
