@@ -13,11 +13,12 @@ public class Tools{
         System.out.println(text);
     }
     
-    public static void delay(long ms) {try {
-        Thread.sleep(ms);
-    } catch (InterruptedException e) {
-        Thread.currentThread().interrupt();
-    }
+    public static void delay(long ms) {
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
     
     //数Aエリア

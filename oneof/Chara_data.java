@@ -18,7 +18,7 @@ public class Chara_data {
         this.jpnm = jpnm;
          if("0".equals(jpnm)) this.jpnm = "(未定)";
         this.desc = desc;
-         if("0".equals(desc)) this.desc = "(執筆中...しばし待たれよ)";
+         if("0".equals(desc)) this.desc = "(執筆中...)";
         
         // 全ステータスを基礎値で初期化 らしい
         for(Stats stat : Stats.values()){
