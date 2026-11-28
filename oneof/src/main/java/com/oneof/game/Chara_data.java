@@ -1,4 +1,4 @@
-package oneof;
+package com.oneof.game;
 
 import java.util.EnumMap;
 import java.util.Map;

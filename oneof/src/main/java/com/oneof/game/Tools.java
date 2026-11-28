@@ -1,16 +1,32 @@
-package oneof;
+package com.oneof.game;
 
-import java.util.Arrays;
-import java.util.stream.Stream;
-import java.util.stream.Collectors;
+import java.util.*;
 
 public class Tools{
     public Tools(){
         log("これが実行されることはないよぉ～～～～");
     }
     
-    public static void log(Object text){
-        System.out.println(text);
+    public static void log(Object text, Object... args) {
+        // System.out.println(text.formatted(args));
+        System.out.printf((String.valueOf(text)) + "%n", args);
+    }
+    public static Object copy(Object moto){
+        if(moto instanceof List<?>){
+            List<Object> arr = new ArrayList<>();
+            for(Object item : (List<?>)moto){
+                arr.add(copy(item));
+            }
+            return arr;
+        }else if(moto instanceof Map<?, ?>){
+            Map<Object, Object> obj = new HashMap<>();
+            for(Map.Entry<?, ?> entry : ((Map<?, ?>)moto).entrySet()){
+                obj.put(entry.getKey(), copy(entry.getValue()));
+            }
+            return obj;
+        }else{
+            return moto;
+        }
     }
     
     public static void delay(long ms) {

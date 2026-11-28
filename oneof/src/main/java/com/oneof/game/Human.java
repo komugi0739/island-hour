@@ -1,4 +1,4 @@
-package oneof;
+package com.oneof.game;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -21,14 +21,14 @@ public class Human{
         this.name = name;
         this.star = 0;
         
-        for(Stats stat : Stats.values()){
+        for(Stats stat : oneof.Stats.values()){
             this.stats.put(stat, stat.getBas());
         }
         
         if(stats != null) this.stats.putAll(stats);
         
         this.hp = get(Stats.maxhp);
-        this.mp = get(Stats.maxmp);
+        this.mp = get(oneof.Stats.maxmp);
         
         this.ks = ks;
         this.ns = ns;

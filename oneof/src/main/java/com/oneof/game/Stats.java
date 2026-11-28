@@ -1,4 +1,4 @@
-package oneof;
+package com.oneof.game;
 
 public enum Stats{
     Maxhp("", 100, 7, 13),
@@ -19,6 +19,8 @@ public enum Stats{
     private final int gMin;
     private final int gMax;
     
+    //https://share.gemini.google/lGqI19f5bRvc
+    //https://chatgpt.com/share/6b081f3e-b698-83ec-a86e-6342c8b6cf6e
     Stats(String jpnm, int bas, int gMin, int gMax){
         this.jpnm = jpnm;
         this.bas = bas;

@@ -1,4 +1,4 @@
-package oneof;
+package com.oneof.game;
 
 public class Skill{
     String name;
