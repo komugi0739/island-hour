@@ -6,7 +6,7 @@ import java.util.List;
 
 public class Enemie_data{
     String name, desc, flav;
-    EnumMap<oneof.Stats, Integer> stats; //statsの増減。0はわざわざ指定しない。0を指定した場合、そのステータスは0になってしまうので注意
+    EnumMap<com.oneof.game.Stats, Integer> stats; //statsの増減。0はわざわざ指定しない。0を指定した場合、そのステータスは0になってしまうので注意
     List<Act> acts = new ArrayList<>();
     
     public Enemie_data(String name, String desc, String flav, EnumMap<oneof.Stats, Integer> stats, List<Act> acts){

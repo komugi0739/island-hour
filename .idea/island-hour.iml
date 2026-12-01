@@ -4,6 +4,7 @@
     <exclude-output />
     <content url="file://$MODULE_DIR$">
       <sourceFolder url="file://$MODULE_DIR$/oneof/src/main/java" isTestSource="false" />
+      <excludeFolder url="file://$MODULE_DIR$/oneof/src/main/java/com/oneof/game" />
       <excludeFolder url="file://$MODULE_DIR$/oneof/ui" />
     </content>
     <orderEntry type="inheritedJdk" />

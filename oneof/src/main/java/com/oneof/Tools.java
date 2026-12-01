@@ -1,4 +1,4 @@
-package com.oneof.game;
+package com.oneof;
 
 import java.util.*;
 
