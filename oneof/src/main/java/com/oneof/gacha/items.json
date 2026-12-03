@@ -1,0 +1,16 @@
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.InputStream;
+import java.util.List;
+
+public class ItemLoader {
+  public record Item(String id, String name, int atk, boolean stackable, List<String> tags) {}
+  public record ItemCatalog(int version, List<Item> items) {}
+
+  public static void main(String[] args) throws Exception {
+    ObjectMapper mapper = new ObjectMapper();
+    try (InputStream in = ItemLoader.class.getResourceAsStream("/jsons/items.json")) {
+      ItemCatalog catalog = mapper.readValue(in, ItemCatalog.class);
+      System.out.println(catalog.items().get(0).name());
+    }
+  }
+}
