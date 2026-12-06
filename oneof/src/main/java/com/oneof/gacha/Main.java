@@ -1,6 +1,4 @@
-package com
-
-import static com.oneof.Tools.*;
+package com.oneof.gacha;
 
 public class Main{
 	

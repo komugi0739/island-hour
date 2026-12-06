@@ -59,6 +59,7 @@ public class Tools{
         return b;
     }
     
+    //乱数エリア
     public static int random(int min, int max){
         if(max < min){
             int kari = min;
@@ -111,7 +112,25 @@ public class Tools{
         return "";
     }
     public static String logCol(String mode) {
-        if(mode.equals("reset")) log("\u001b[0m" + "(色をリセットしました)");
+        if(mode.equals("reset")) log("\u001b[0m" + "(色をリセット\n" +
+            "    public static <T> T arraySelect(List<T> array) {\n" +
+            "        if (array == null || array.isEmpty()) return null;\n" +
+            "        int index = (int)(Math.random()*array.size());\n" +
+            "        return array.get(index);\n" +
+            "    }しました)");
         return "";
+    }
+    
+    //に似ているArrayエリア
+    public static <T> List<T> arrayShuffle(List<T> array) {
+        if(array == null) return new ArrayList<>();
+
+        List<T> ato = new ArrayList<>(array);
+        
+        for(int i = ato.size() - 1; i > 0; i--){
+            int i2 = (int)(Math.random() * (i+1));
+            Collections.swap(ato, i, i2);
+        }
+        return ato;
     }
 }

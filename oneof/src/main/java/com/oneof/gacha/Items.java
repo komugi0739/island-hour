@@ -1,43 +1,40 @@
 package com.oneof.gacha;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.core.type.TypeReference;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
+import java.util.Optional;
 
 public class Items{
     public record Item(String name, int rare){}
-	public record ItemCatalog<Item>(){}
- 
-	public Items(){
+    
+    private List<Item> items;
+    
+    public Items(){
         reload();
     }
     
     public List<Item> reload(){
         ObjectMapper mapper = new ObjectMapper();
-        try(InputStream in = List.class.getResourceAsStream("/jsons/items.json")){
-            ItemCatalog catalog = mapper.readValue(in, ItemCatalog.class);
-            return catalog.items();
-        } catch (IOException e) {
+        try(InputStream in = Items.class.getResourceAsStream("/jsons/items.json")){
+            if(in == null) throw new RuntimeException("items.jsonが見つからないよ");
+            items = mapper.readValue(in, new TypeReference<>() {
+            });
+            return items;
+        }catch(IOException e){
             throw new RuntimeException(e);
         }
     }
+    
+    public List<Item> getAll(){
+        return items;
+    }
+    
+    public Optional<Item> findByName(String name){
+        return items.stream()
+            .filter(a -> name.equals(a.name()))
+            .findFirst();
+    }
 }
-
-//以下AIによるもののコピペ。以下をいただく感じ。そしたら消す
-//import com.fasterxml.jackson.databind.ObjectMapper;
-//import java.io.InputStream;
-//import java.util.List;
-//
-//public class ItemLoader {
-//  public record Item(String id, String name, int atk, boolean stackable, List<String> tags) {}
-//  public record ItemCatalog(int version, List<Item> items) {}
-//
-//  public static void main(String[] args) throws Exception {
-//    ObjectMapper mapper = new ObjectMapper();
-//    try (InputStream in = ItemLoader.class.getResourceAsStream("/jsons/items.json")) {
-//      ItemCatalog catalog = mapper.readValue(in, ItemCatalog.class);
-//      System.out.println(catalog.items().get(0).name());
-//    }
-//  }
-//}
