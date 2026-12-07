@@ -13,12 +13,13 @@ public class Engine {
     
     public void start(){
         log("こちらEngine、任務の概要を確認。これより作戦を実行する");
-        new Data(this);
-        new Battle(this);
+        Battle battle = new Battle(this);
+        new Data(this, battle); //Dataで使うものはたいていstatic
+
         
         log("〈名前を入力してください〉");
         String name = scan.nextLine();
-        scan.close();
+         scan.close();
         if("".equals(name)) name = "コロスゾ星人"; //どんな名前やねん
         
         Human p = new Player(name);
