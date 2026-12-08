@@ -122,8 +122,12 @@ public class Tools{
     }
     
     //に似ているArrayエリア
+    public static <T> T arraySelect(List<T> array){
+        if(array == null || array.isEmpty()) return null;
+        return array.get((int) Math.floor(Math.random() * array.size()));
+    }
     public static <T> List<T> arrayShuffle(List<T> array) {
-        if(array == null) return new ArrayList<>();
+        if(array == null || array.isEmpty()) return new ArrayList<>();
 
         List<T> ato = new ArrayList<>(array);
         

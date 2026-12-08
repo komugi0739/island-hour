@@ -12,12 +12,14 @@ public class Act{
     int mp;
 //    Engine.Tri tri;
     Map<String, String> cond; //条件。この中に1つでも適合しないものがあれば（!some）使用不可になる
+    String desc;
     Predicate<Human> func;
     
-    public Act(String name, int mp, Map<String, String> cond, Predicate<Human> func){
+    public Act(String name, int mp, Map<String, String> cond, String desc, Predicate<Human> func){
         this.name = name;
         this.mp = mp;
         this.cond = cond;
+        this.desc = desc;
         this.func = func;
     }
     

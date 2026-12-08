@@ -22,7 +22,7 @@ public class Data{
                 who -> {
                     Human are = targetEnemie();
                     if(are == null) return true; //おそらく全滅
-                    if(battle.attack(who, are, 80, battle.Tri.PH, Map.of())) return true;
+                    if(battle.attack(who, are, 80, Battle.Tri.PH, Map.of())) return true;
                     return false;
                 }
             ),
@@ -36,10 +36,10 @@ public class Data{
                         }
                         Human are = targetEnemie();
                         if(are == null) return true;
-                        if(battle.attack(who, are, 75, battle.Tri.PH, Map.of())) return true;
+                        if(battle.attack(who, are, 75, Battle.Tri.PH, Map.of())) return true;
                     }
                     return false;
-    だけんね            }
+                }
             ),
             new Act("踏み込み斬り", 0, Map.of("所持武器種","剣"),
                 "対象に自身の攻撃力300%のダメージを与える。しかし、けっこうな確率で避けられる。",
@@ -50,7 +50,7 @@ public class Data{
                     }
                     Human are = targetEnemie();
                     if(are == null) return true;
-                    if(battle.attack(who, are, 300, battle.Tri.PH, Map.of())) return true;
+                    if(battle.attack(who, are, 300, Battle.Tri.PH, Map.of())) return true;
                     return false;
                 }
             )

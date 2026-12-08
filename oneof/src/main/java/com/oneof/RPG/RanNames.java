@@ -32,6 +32,6 @@ public class RanNames{
     }
     
     public String pickup(){
-        return (String)arraySelect(list);
+        return (String) arraySelect(list);
     }
 }
