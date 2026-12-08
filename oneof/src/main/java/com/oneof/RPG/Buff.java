@@ -1,19 +1,27 @@
 package com.oneof.RPG;
 
+import java.util.Map;
+
 public class Buff{
-    public enum Happen{
-        FANFARE("この状態が付与された際に発動する効果"),
-        LASTWORD("この状態が解消された時に発動する効果。まれに発動しないが、それはバグだ"),
-        ATTACK_PRE("攻撃準備段階で発動する効果。"),
-        ATTACK_ING("攻撃直前で発動する効果。何があったっけ"),
-        ATTACK_ED("攻撃後に発動する効果。"),
-        TURN_START("自身のターン開始時に発動する効果。"),
-        TURN_END("自身のターン終了時に発動する効果。");
-        //TARGETINGはむずいので一旦無し
+    Data data;
+    public Buff(Engine engine){
+        data = engine.data;
     }
-    public enum Result{
-        QUIT,
-        CONTINUE,
-        
+
+    //こっちは実装用クラス
+    String name;
+    int time;
+
+    public Buff_data getData(){
+        return data.BUFFS.stream()
+            .filter(a -> this.name.equals(a.name))
+            .findFirst().orElse(null);
+    }
+
+    public void timeAdd(int num, Map<String, Object> data){
+        this.time += num;
+    }
+    public void decline(int num, Map<String, Object> data){
+        timeAdd(-num, data);
     }
 }

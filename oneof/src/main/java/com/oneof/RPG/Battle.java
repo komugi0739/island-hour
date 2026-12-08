@@ -31,7 +31,12 @@ public class Battle {
             return jpnm;
         }
     }
-    
+
+    public static void log(Object text, Object... args){
+        if("MISS".equals(text)) text = "しかし 避けられてしまった！";
+        System.out.printf("[Class名]" + (String.valueOf(text)) + "%n", args);
+    }
+
     //コマンド ~コナミコマンドって使い古されててもうおもんないよな~
     public int selecter(String phase){
         

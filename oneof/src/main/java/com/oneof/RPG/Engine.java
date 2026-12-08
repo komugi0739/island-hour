@@ -5,6 +5,9 @@ import java.util.*;
 import static com.oneof.Tools.log;
 
 public class Engine {
+    public Data data;
+    public Battle battle;
+    public Buff buff;
     
     
     //変数エリア
@@ -13,8 +16,11 @@ public class Engine {
     
     public void start(){
         log("こちらEngine、任務の概要を確認。これより作戦を実行する");
-        Battle battle = new Battle(this);
-        new Data(this, battle); //Dataで使うものはたいていstatic
+
+        data = new Data(this);
+        battle = new Battle(this);
+        buff = new Buff(this);
+
 
         
         log("〈名前を入力してください〉");

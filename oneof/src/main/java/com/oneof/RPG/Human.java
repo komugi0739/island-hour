@@ -1,7 +1,10 @@
 package com.oneof.RPG;
 
 
+import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
 
 import static com.oneof.Tools.*;
 
@@ -12,6 +15,7 @@ public abstract class Human{
     int mp;
     
     EnumMap<Stats, Integer> stats = new EnumMap<>(Stats.class);
+    List<Buff> buffs = new ArrayList<>();
     
     Human(String name){
         this.name = name;
@@ -27,6 +31,7 @@ public abstract class Human{
     
     public void kaizidana(){ //開示だな
         log("%s[%s] HP:%s/%s 魔素タンク容量:%s/%s 物理:%s|%s 魔法:%s|%s", name, this.getClass().getSimpleName(), hp, stats.get(Stats.MAXHP), mp, stats.get(Stats.MAXMP), stats.get(Stats.ATK), stats.get(Stats.DEF), stats.get(Stats.MATK) , stats.get(Stats.MDEF));
+        buffShow();
     }
     
     public int st(Stats key){
@@ -67,4 +72,39 @@ public abstract class Human{
     }
     
     public abstract void levelUP();
+
+
+    public boolean buffHas(String name){
+        Buff buff = this.buffs.stream()
+                .filter(a -> name.equals(a.name))
+                .findFirst().orElse(null);
+        if(buff == null) return false;
+        else return true;
+    }
+    public List<Buff> buffList(){
+        return this.buffs; //これしてstream()して探すとかしたいよね。したわ↑
+    }
+    public void buffShow(){
+        var arr = this.buffs.stream()
+                .map(a -> String.format("%s{%s} time:%s", a.name, a.getData().type.getName(), a.time))
+                .toList();
+        String zenhan = String.format("現在 %s さんの保有しているBuffはこちらです: ", this.name);
+        log(zenhan + String.join(", ", arr));
+    }
+
+    public boolean turnEnd(Map<String, Object> data){
+        //areは引数にしない！欲しけりゃdataに保存するように。
+
+        //buff処理
+        for(Buff buff :
+            this.buffs.stream()
+                .filter(a -> a.getData().type == Buff_data.Type.TURN)
+                .toList()){
+            buff.decline(1, data);
+        }
+
+        //〜〜〜
+
+        return false;
+    }
 }

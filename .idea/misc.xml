@@ -8,6 +8,7 @@
         <option value="$PROJECT_DIR$/oneof/src/main/pom.xml" />
         <option value="$PROJECT_DIR$/oneof/src/main/java/com/oneof/pom.xml" />
         <option value="$PROJECT_DIR$/oneof/pom.xml" />
+        <option value="$PROJECT_DIR$/../oneof/pom.xml" />
       </list>
     </option>
   </component>

@@ -4,12 +4,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Scanner;
 
-import static oneof.Tools.*;
+import static com.oneof.Tools.*;
 
 
 public class Main{
 //    public static Object[] hs = new Object[0]; //要素数が0、を意味するらしい　//←これ、要素数最初の個数から変えれないらしい
-    ArrayList<oneof.Human> hs = new ArrayList<>();
+    ArrayList<Human> hs = new ArrayList<>();
 
     void main(String[] args){
         if(0 < args.length) System.out.println(Arrays.toString(args));
@@ -26,7 +26,7 @@ public class Main{
         Scanner scan = new Scanner(System.in);
         String name = scan.nextLine();
          scan.close();
-        oneof.Human hero = new oneof.Human(name);
+        Human hero = new Human(name);
          hero.nanore();
 
         log(logCol("code", "#ffff80") + "黄色");
@@ -43,7 +43,7 @@ public class Main{
         log(String.format("敵を%s人呼びますね。", num));
 
         for(int i=0; i<num; i++){
-            oneof.Human enemy = oneof.Data.Enemies.get("基本ちゃん").create();
+            Human enemy = oneof.Data.Enemies.get("基本ちゃん").create();
             hs.add(enemy);
         }
     }

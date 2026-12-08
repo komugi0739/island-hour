@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import static com.oneof.Tools.arraySelect;
+import static com.oneof.Tools.*;
 
 public class RanNames{
     List<Object> list = new ArrayList<>();
