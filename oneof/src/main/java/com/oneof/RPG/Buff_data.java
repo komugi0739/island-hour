@@ -39,10 +39,7 @@ public class Buff_data{
         this.funcs = funcs;
     }
 
-
+	public Func wuzzat(Happen key){
+		return funcs.get(key);
+	}
 }
-
-//以下はBuffに追加するもの
-
-
-//以下はHuman.javaに追加するべきもの
