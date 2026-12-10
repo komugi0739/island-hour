@@ -11,15 +11,15 @@ public class Buff_data{
     public enum Type{
         STACK("stack", "減少理由は「モノニヨル」。"),
         TURN("turn", "一律でターン終了時に1減少する。本質的にはstackと同じ。");
-
+        
         private final String id;
         private final String because;
-
+        
         Type(String id, String because){
             this.id = id;
             this.because = because;
         }
-
+        
         public String getName(){
             return this.id;
         }
@@ -27,7 +27,7 @@ public class Buff_data{
             return this.because;
         }
     }
-
+    
     String name;
     Type type;
     String desc;
@@ -38,11 +38,8 @@ public class Buff_data{
         this.desc = desc;
         this.funcs = funcs;
     }
-
-
+    
+    public Func wuzzat(Happen key){
+        return funcs.get(key);
+    }
 }
-
-//以下はBuffに追加するもの
-
-
-//以下はHuman.javaに追加するべきもの

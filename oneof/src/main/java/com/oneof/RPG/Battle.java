@@ -1,3 +1,4 @@
+
 package com.oneof.RPG;
 
 import java.util.HashMap;
@@ -8,11 +9,13 @@ import java.util.Scanner;
 import static com.oneof.Tools.log;
 
 public class Battle {
-    public List<Human> humans;
-    public Scanner scan;
+    private List<Human> humans;
+    private Data DATA;
+    private Scanner scan;
     public Battle(Engine engine){
         this.humans = engine.humans;
         this.scan = engine.scan;
+        this.DATA = engine.data;
     }
     
     //enum
@@ -31,19 +34,55 @@ public class Battle {
             return jpnm;
         }
     }
-
-    public static void log(Object text, Object... args){
-        if("MISS".equals(text)) text = "しかし 避けられてしまった！";
-        System.out.printf("[Class名]" + (String.valueOf(text)) + "%n", args);
+    public enum Phase{
+        ZERO,
+        ACTS,
+        MAGS,
+        TOOL
     }
-
+    
     //コマンド ~コナミコマンドって使い古されててもうおもんないよな~
-    public int selecter(String phase){
+    public int selecter(Human who, Phase phase, List<String> list){
+        jump:{
+            if(!list.isEmpty()) break jump; //皆こう思うだろう。「それifでよくね？」...それな。
+            switch(phase){
+                case Phase.ZERO:{
+                    list = List.of("acts", "magics", "tools", "run");
+                    break;
+                }
+                case Phase.ACTS:{
+                    list = who.actList();
+                    break;
+                }
+                case Phase.MAGS:{
+                    //list = who.actList();
+                    list = List.of("0", "0", "0");
+                    break;
+                }
+                case Phase.TOOL:{
+                    //list = who.magicList();
+                    list = List.of("0", "0", "0");
+                    break;
+                }
+                case default:{
+                    log("えぇ？listも渡されてないのにPhaseもnullなの？！");
+                    log("最悪親でウケる");
+                    log("とりまこれあげる。メインのやつ。");
+                    selecter(who, Phase.ZERO);
+                    return;
+                }
+            }
+        }
         
-        
+        do()
         log("行動を選択してください。");
-        int res = scan.nextInt();
+        log("[0]%s [1]%s [2]%s [3]%s");
+        int res = scan.nextInt(); //0 1 2 3
+        if
         return res;
+    }
+    public int selecter(Human who, Phase phase){
+        return selecter(who, phase, List.of());
     }
     
     //戦え！
@@ -64,6 +103,22 @@ public class Battle {
     }
     
     //turn
-    
+    public boolean turnEnd(Human who, Map<String, Object> data){
+        //ここでのareは引数にしない！欲しけりゃdataに保存するように。
+        
+        //buff処理
+        for(Buff buff : who.buffList()){
+            Buff_data buffData = buffsFind(buff.name);
+            Buff_data.Func func = buffData.whichFunc(Happen.TURN_END);
+            if(func != null) func.execute(buff, who, null, data);
+            
+            if(buff.getData().type == Buff_data.Type.TURN)) buff.decline(1, data);
+            //↑buffListはList<Buff>を渡すやつ。ちゃんとHumansの方に反映される...??
+        }
+        
+        //〜〜〜
+        
+        return false;
+    }
     
 }
