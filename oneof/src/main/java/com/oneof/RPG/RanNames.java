@@ -16,6 +16,7 @@ public class RanNames{
     List<Object> list = new ArrayList<>();
     public RanNames() {
         list = reload();
+        System.out.println(list);
     }
     public List<Object> reload(){
         try(InputStreamReader reader = new InputStreamReader(

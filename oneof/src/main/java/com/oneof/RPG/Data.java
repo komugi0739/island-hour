@@ -31,7 +31,7 @@ public class Data{
                 who -> {
                     for(int i=0; i<2; i++){
                         if(!hit(80)){
-                            battle.log("MISS");
+                            log("MISS");
                             continue;
                         }
                         Human are = targetEnemie();
@@ -45,7 +45,7 @@ public class Data{
                 "対象に自身の攻撃力300%のダメージを与える。しかし、けっこうな確率で避けられる。",
                 who -> {
                     if(!hit(30)){ //命中率30%
-                        battle.log("MISS");
+                        log("MISS");
                         return false;
                     }
                     Human are = targetEnemie();
@@ -80,6 +80,11 @@ public class Data{
     }
     public Act findActs(String name){
         return ACTS.stream()
+            .filter(a -> name.equals(a.name))
+            .findFirst().orElse(null);
+    }
+    public Buff_data findBuffs(String name){
+        return BUFFS.stream()
             .filter(a -> name.equals(a.name))
             .findFirst().orElse(null);
     }

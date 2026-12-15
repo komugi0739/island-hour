@@ -16,6 +16,7 @@ public abstract class Human{
     
     EnumMap<Stats, Integer> stats = new EnumMap<>(Stats.class);
     List<Buff> buffs = new ArrayList<>();
+    List<Act> acts = new ArrayList<>();
     
     Human(String name){
         this.name = name;
@@ -57,7 +58,7 @@ public abstract class Human{
         hp -= dmg;
         
         if(0 < dmg) log("%s は %s のダメージを受けた！", name, dmg);
-        else if(dmg < 0) log("%s は %s 回復した！やったね！", name, -dmg);
+        else if(dmg < 0) log("%s は %s 回復した！やったね！", name, -dmg); //おそらく反転してると思うので
         else log("しかし なにもおこらなかった！");
         
         if(hp < 0) hp = 0;
@@ -69,6 +70,12 @@ public abstract class Human{
         //ほぼdamageだお
         int dmg = -val; //基本は正の整数で与えられる故、反転
         return damage(val);
+    }
+
+    public List<String> actList(){
+        return this.acts.stream()
+            .map(a -> String.format("%s", a.name))
+            .toList();
     }
     
     public abstract void levelUP();
